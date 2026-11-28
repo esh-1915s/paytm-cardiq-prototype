@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paytm CardIQ - Case 3 prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0A0E14; --panel:rgba(255,255,255,.055); --panel2:rgba(255,255,255,.09); --stroke:rgba(255,255,255,.09);
@@ -118,12 +120,62 @@ th{color:var(--grey);font-weight:600;font-size:11px}
 .guide .src{font-size:11px;color:#6B7280}
 @media (max-width:900px){.guide{display:none}.stage{padding:0}.phone{width:100%;height:100vh;border-radius:0;padding:0}.screen{border-radius:0}}
 
+
+/* ===== design pass: Night / Deck / Rule / Mist / Fog + Sky (gain, action) / Ember (expiry, loss) / Gold (points) ===== */
+:root{--bg:#0E1420;--panel:#161F30;--panel2:#1D2840;--stroke:#26324A;--line:#26324A;--ink:#EAF0F7;--text:#C9D3E0;--grey:#98A5B8;
+  --sky:#00BAF2;--blue:#00BAF2;--coral:#FF7A8A;--red:#FF7A8A;--yellow:#F2C14E;--green:#3DDC97;--display:"Bricolage Grotesque","DM Sans","Segoe UI",sans-serif}
+body,button,input,table{font-family:"DM Sans","Segoe UI",Arial,sans-serif}
+.screen{background:var(--bg)}
+.appbar .ttl{font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-.01em}
+.appbar .ttl small{font-family:"DM Sans",sans-serif;font-size:12px}
+.sec{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:-.005em;margin:20px 2px 10px}
+.sec a{font-family:"DM Sans",sans-serif;font-size:12px;color:var(--sky)}
+.val,.stat b,.cardtile .bal b,.hero .big,td{font-variant-numeric:tabular-nums}
+.val,.stat b{font-family:var(--display);font-weight:600}
+.it b{font-size:13px} .it small{font-size:12px;line-height:1.35}
+.demo{text-align:left;font-size:12px;margin:2px 2px 10px}
+/* radius follows hierarchy: surfaces 18, banners 14, rows 12, controls 10, chips round */
+.card{border-radius:18px;background:var(--panel);border:1px solid var(--stroke)}
+.banner{border-radius:14px;background:var(--panel)}
+.rank{border-radius:12px} .ic{border-radius:10px} .btn{border-radius:10px} .chip{border-radius:999px}
+.btn,.btn.navy{background:var(--sky);color:#062130}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--stroke)}
+.chip.on{background:var(--sky);color:#062130;border-color:var(--sky)}
+.rank.win{border-color:var(--sky);background:rgba(0,186,242,.08)} .rank.win .no{background:var(--sky);color:#062130}
+.nav{background:#121A29;border-color:var(--stroke)}
+.nav .fab{background:var(--sky);color:#062130;border-color:var(--bg)}
+.p-y{background:rgba(242,193,78,.14);color:var(--yellow)}
+/* hero: left-aligned figure over the expiry timeline */
+.hero{text-align:left;padding:4px 2px 0;margin:0}
+.hero .lbl{font-size:13px;color:var(--grey)}
+.hero .big{font-family:var(--display);font-size:48px;font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:4px 0 6px;color:var(--ink)}
+.hero .sub{font-size:13px;color:var(--grey);max-width:30ch;line-height:1.4}
+.timeline{display:block;width:100%;height:auto;margin:10px 0 4px}
+.timeline text{font-family:"DM Sans",sans-serif}
+.tl-line{stroke-dasharray:1;stroke-dashoffset:1;animation:tl-draw 1.1s cubic-bezier(.3,.7,.2,1) .15s forwards}
+.tl-fill{opacity:0;animation:tl-fade .6s ease-out .9s forwards}
+.tl-drop{opacity:0;animation:tl-fade .3s ease-out forwards}
+@keyframes tl-draw{to{stroke-dashoffset:0}}
+@keyframes tl-fade{to{opacity:1}}
+/* sheets answer the tap that opened them */
+.sheet.show{animation:sheet-rise .22s ease-out}
+@keyframes sheet-rise{from{transform:translateY(28px);opacity:.5}}
+/* quality floor */
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tl-line{stroke-dashoffset:0}.tl-fill,.tl-drop{opacity:1}}
+/* guide (light, outside the phone) shares the type system */
+.guide{font-family:"DM Sans",sans-serif}
+.guide h1{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.01em}
+.guide h2{font-family:var(--display);text-transform:none;letter-spacing:0;font-size:16px;font-weight:600}
+
 /* screenshot mode: index.html?shot#tab renders just the phone screen at exactly 392x820 */
 body.shot{background:#0A0E14}
 body.shot .guide{display:none!important}
 body.shot .stage{padding:0!important;justify-content:flex-start!important}
 body.shot .phone{width:392px!important;height:820px!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
 body.shot .screen{border-radius:0!important}
+body.shot *,body.shot *::before,body.shot *::after{animation:none!important;transition:none!important}
+body.shot .tl-line{stroke-dashoffset:0}body.shot .tl-fill,body.shot .tl-drop{opacity:1}
 </style>
 </head>
 <body>
@@ -152,7 +204,7 @@ body.shot .screen{border-radius:0!important}
 
   <aside class="guide">
     <h1>Paytm CardIQ</h1>
-    <p class="src">Case 3 prototype: Credit Card Spends Analyzer. All numbers are illustrative sample data.</p>
+    <p class="src">Case 3 prototype for the Credit Card Spends Analyzer brief. All numbers are sample data.</p>
     <h2>The idea: push, not pull</h2>
     <div class="vs">
       <div class="a"><b>Bank card apps today</b><br>One bank only. Opened only when the user wants to redeem, so points idle, vouchers expire and milestones are missed.</div>
@@ -168,11 +220,11 @@ body.shot .screen{border-radius:0!important}
       <li><span class="tag">🔔</span>Reminder timeline with a toggle per alert type.</li>
     </ul>
     <h2>Analysis factors</h2>
-    <p>Earn rate by category and channel · monthly caps · exclusions (fuel, rent, utilities) · point value per redemption route · milestones and fee-waiver thresholds · quotas (lounge, movie) · expiries · utilisation and due dates.</p>
+    <p>Earn rate by category and channel; monthly caps; exclusions (fuel, rent, utilities); point value per redemption route; milestones and fee-waiver thresholds; quotas (lounge, movie); expiries; utilisation and due dates.</p>
     <h2>Data and consent</h2>
-    <p>Cards found from Paytm bill payments and RuPay-on-UPI spends (first-party) · card variant picked by the user · statement upload (opt-in) · Account Aggregator where card data is available. Never card number, CVV or OTP. Consent is per purpose and revocable (DPDP Act 2023).</p>
+    <p>Cards found from Paytm bill payments and RuPay-on-UPI spends (first-party); card variant picked by the user; statement upload (opt-in); Account Aggregator where card data is available. Never card number, CVV or OTP. Consent is per purpose and revocable (DPDP Act 2023).</p>
     <h2>Ties to Paytm</h2>
-    <p>Card bill payment and AutoPay · RuPay credit card on UPI (best card at Scan &amp; Pay) · co-branded Paytm SBI Card and Paytm AU Card recommended only when the user's spend shows a gain, with a clear disclosure.</p>
+    <p>Card bill payment and AutoPay; RuPay credit card on UPI (best card at Scan &amp; Pay); co-branded Paytm SBI Card and Paytm AU Card recommended only when the user's spend shows a gain, with a clear disclosure.</p>
     <p class="src" style="margin-top:14px">Sources for the real-world facts: Paytm blog (Paytm SBI RuPay card, RuPay on UPI); Card Insider (Paytm AU Card, Jul 2026); SaveSage survey (70% miss rewards); RBI card data via Business Today. Reward rules shown are illustrative, not issuer terms.</p>
   </aside>
 </div>
@@ -225,10 +277,10 @@ const CAT = {food:["Food delivery","#00BAF2"],grocery:["Groceries","#7B61FF"],tr
   rent:["Rent","#8B95A5"],health:["Health","#F59E0B"],electronics:["Electronics","#8B5CF6"]};
 const PERKS = [
   {id:"v1",ic:"🎟️",t:"₹500 Amazon voucher",s:"Bank X quarterly milestone",card:"travel",val:500,exp:"2026-12-07",cta:"Use now"},
-  {id:"bogo",ic:"🎬",t:"1 free movie ticket (BOGO)",s:"Bank Y · this month",card:"cashback",val:250,exp:"2026-11-30",cta:"Book on Paytm"},
-  {id:"lng",ic:"✈️",t:"2 airport lounge visits",s:"Bank X · this quarter",card:"travel",val:2400,exp:"2026-12-31",cta:"Show pass"},
-  {id:"exp",ic:"⏳",t:"3,200 points expiring",s:"Bank X · worth ₹1,600 as air miles",card:"travel",val:1600,exp:"2026-12-31",cta:"Redeem"},
-  {id:"pts",ic:"💰",t:"7,360 cashback points",s:"Paytm SBI · redeem on Paytm",card:"sbi",val:1840,exp:"2027-03-31",cta:"Redeem"}
+  {id:"bogo",ic:"🎬",t:"1 free movie ticket (BOGO)",s:"Bank Y, this month",card:"cashback",val:250,exp:"2026-11-30",cta:"Book on Paytm"},
+  {id:"lng",ic:"✈️",t:"2 airport lounge visits",s:"Bank X, this quarter",card:"travel",val:2400,exp:"2026-12-31",cta:"Show pass"},
+  {id:"exp",ic:"⏳",t:"3,200 points expiring",s:"Bank X, worth ₹1,600 as air miles",card:"travel",val:1600,exp:"2026-12-31",cta:"Redeem"},
+  {id:"pts",ic:"💰",t:"7,360 cashback points",s:"Paytm SBI, redeem on Paytm",card:"sbi",val:1840,exp:"2027-03-31",cta:"Redeem"}
 ];
 const UPI_FROM_BANK = 11500; // Paytm data: UPI spends at shops paid from bank account this month (illustrative)
 
@@ -290,11 +342,41 @@ function ring(pct, color, size=74){
   return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="rgba(255,255,255,.1)" stroke-width="8" fill="none"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${color}" stroke-width="8" fill="none" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${size/2} ${size/2})" stroke-linecap="round"/><text x="50%" y="50%" dy="4" text-anchor="middle" font-size="13" font-weight="800" fill="#F2F5FA">${Math.round(pct)}%</text></svg>`;
 }
 
-function waves(){
-  return `<svg class="waves" viewBox="0 0 360 84" preserveAspectRatio="none">
-    <path d="M0 52 C40 20 80 20 120 44 S200 78 240 46 S320 10 360 30" fill="none" stroke="#3D8BFF" stroke-width="2"/>
-    <path d="M0 62 C50 74 90 30 140 38 S220 70 270 52 S330 34 360 46" fill="none" stroke="#FF6B81" stroke-width="2"/>
-    <circle cx="240" cy="46" r="4" fill="#0A0E14" stroke="#3D8BFF" stroke-width="2"/><circle cx="270" cy="52" r="4" fill="#0A0E14" stroke="#FF6B81" stroke-width="2"/></svg>`;
+function timeline(){
+  // value usable today, stepping down at each expiry in the next 45 days
+  const W = 360, H = 170, X0 = 8, X1 = W - 8, top = 24, base = 94, span = 45;
+  const drops = {};
+  PERKS.filter(p => days(p.exp) >= 0 && days(p.exp) <= span).forEach(p => { drops[p.exp] = (drops[p.exp] || 0) + p.val; });
+  const pts = Object.keys(drops).sort().map(d => ({d, day: days(d), amt: drops[d]}));
+  const end = availNow - pts.reduce((a, p) => a + p.amt, 0);
+  pts.forEach((p, i) => { p.row = (i > 0 && (p.day - pts[i - 1].day) * (X1 - X0) / span < 64 && !pts[i - 1].row) ? 1 : 0; });
+  const x = d => X0 + d / span * (X1 - X0);
+  const y = v => base - (v - end * 0.6) / (availNow - end * 0.6) * (base - top);
+  let v = availNow, path = `M${x(0)} ${y(v)}`;
+  pts.forEach(p => { path += ` H${x(p.day)}`; v -= p.amt; path += ` V${y(v)}`; });
+  path += ` H${x(span)}`;
+  const area = path + ` V${base + 4} H${x(0)} Z`;
+  const endDate = new Date(TODAY.getTime() + span * 864e5);
+  return `<svg class="timeline" viewBox="0 0 ${W} ${H}" role="img" aria-label="Usable value falls from ${inr(availNow)} today to ${inr(end)} by ${fmtD(endDate)} as perks expire">
+    <path class="tl-fill" d="${area}" fill="rgba(0,186,242,.09)"/>
+    <line x1="${X0}" y1="${base + 4}" x2="${X1}" y2="${base + 4}" stroke="#26324A"/>
+    <path class="tl-line" pathLength="1" d="${path}" fill="none" stroke="#00BAF2" stroke-width="2.5" stroke-linejoin="round"/>
+    ${pts.map((p, i) => `<g class="tl-drop" style="animation-delay:${0.45 + i * 0.25}s">
+      <circle cx="${x(p.day)}" cy="${y(availNow - pts.slice(0, i + 1).reduce((a, q) => a + q.amt, 0))}" r="4.5" fill="#0E1420" stroke="#FF7A8A" stroke-width="2"/>
+      ${p.row ? `<line x1="${x(p.day)}" y1="${base + 6}" x2="${x(p.day)}" y2="${base + 40}" stroke="#26324A"/>` : ""}
+      <text x="${x(p.day)}" y="${base + 20 + p.row * 34}" font-size="11" fill="#98A5B8" text-anchor="${p.day < 5 ? 'start' : 'middle'}">${fmtD(p.d)}</text>
+      <text x="${x(p.day)}" y="${base + 35 + p.row * 34}" font-size="11.5" font-weight="700" fill="#FF7A8A" text-anchor="${p.day < 5 ? 'start' : 'middle'}">-${inr(p.amt)}</text></g>`).join("")}
+    <text x="${X0}" y="${y(availNow) - 9}" font-size="11" fill="#98A5B8">Today</text>
+    <text x="${X1}" y="${base + 20}" font-size="11" fill="#98A5B8" text-anchor="end">${fmtD(endDate)}</text>
+    <text x="${X1}" y="${y(end) - 8}" font-size="11.5" font-weight="700" fill="#EAF0F7" text-anchor="end">${inr(end)} left</text></svg>`;
+}
+function countUp(){
+  const el = document.getElementById("heroNum"); if (!el) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("shot")) return;
+  const t0 = performance.now(), dur = 900, target = availNow;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = inr(target * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
 function viewHome(){
   const effRate = M.earned / M.spent * 100;
@@ -303,31 +385,30 @@ function viewHome(){
   const pt = pace(C.travel), pc = pace(C.cashback);
   const cbLeft = capLeft("cashback","online");
   return `
-  <div class="demo">Prototype · illustrative data · today ${fmtD(TODAY)} 2026</div>
   <div class="hero">
-    <div class="lbl">Available to use right now · 3 cards</div>
-    <div class="big">${inr(availNow)}</div>
-    <div class="row"><span class="pill p-y">${inr(atRisk)} expires in 45 days</span><span class="pill p-w">${PERKS.length} perks · ${(C.travel.points+C.sbi.points).toLocaleString("en-IN")} pts</span></div>
+    <div class="lbl">You can use today, across 3 cards</div>
+    <div class="big" id="heroNum">${inr(availNow)}</div>
+    <div class="sub">${inr(atRisk)} of it expires in the next 45 days unless you use it.</div>
   </div>
-  ${waves()}
+  ${timeline()}
   <div class="sec">Use these before they expire <a onclick="openReminders()">Reminders</a></div>
   <div class="card">${feed.map(p=>{ const dd=days(p.exp); return `
-    <div class="item"><div class="ic">${p.ic}</div><div class="it"><b>${p.t}</b><small>${p.s} · <span class="${dd<=10?'red':''}">${dd<=0?'expires today':'expires in '+dd+' days'}</span></small></div>
+    <div class="item"><div class="ic">${p.ic}</div><div class="it"><b>${p.t}</b><small>${p.s}, <span class="${dd<=10?'red':''}">${dd<=0?'expires today':'expires in '+dd+' days'}</span></small></div>
     <div class="val">${inr(p.val)}<br><button class="btn ghost" style="margin-top:4px" onclick="act('${p.cta}','${p.t}')">${p.cta}</button></div></div>`;}).join("")}
   </div>
   <div class="sec">Bills due</div>
   <div class="card">${bills.map(c=>{const dd=days(c.due);return `
-    <div class="item"><div class="mini-card" style="background:${c.grad}"></div><div class="it"><b>${c.short}</b><small class="${dd<=5?'red':''}">Due ${fmtD(c.due)} · in ${dd} days</small></div>
+    <div class="item"><div class="mini-card" style="background:${c.grad}"></div><div class="it"><b>${c.short}</b><small class="${dd<=5?'red':''}">Due ${fmtD(c.due)}, in ${dd} days</small></div>
     <div class="val">${inr(c.outstanding)}<br><button class="btn" style="margin-top:4px" onclick="openPay('${c.id}')">Pay</button></div></div>`;}).join("")}
   </div>
   <div class="sec">This month <a onclick="go('best')">See missed rewards</a></div>
   <div class="stats">
     <div class="stat"><b>${inr(M.spent)}</b><small>Spent</small></div>
-    <div class="stat"><b class="green">${inr(M.earned)}</b><small>Earned · ${effRate.toFixed(1)}%</small></div>
+    <div class="stat"><b class="green">${inr(M.earned)}</b><small>Earned, ${effRate.toFixed(1)}%</small></div>
     <div class="stat"><b class="red">${inr(M.missed)}</b><small>Missed</small></div>
   </div>
   <div class="sec">Smart nudges</div>
-  <div class="banner s"><div class="ic">🛍️</div><div class="it"><b>Use Bank Y Cashback for online shopping</b><small>5% back · ${inr(cbLeft)} of this cycle's cap still left</small></div></div>
+  <div class="banner s"><div class="ic">🛍️</div><div class="it"><b>Use Bank Y Cashback for online shopping</b><small>5% back, ${inr(cbLeft)} of this cycle's cap still left</small></div></div>
   <div class="banner ${pt.onTrack?'s':'y'}"><div class="ic">🏁</div><div class="it"><b>Bank X milestone: ${inr(pt.left)} to go</b><small>${C.travel.milestone.label}. At your pace you hit it ${fmtD(pt.hit)}, ${pt.spare} days before the deadline. Put travel and big buys here.</small></div></div>
   <div class="banner ${pc.onTrack?'s':'r'}"><div class="ic">⚠️</div><div class="it"><b>Bank Y fee waiver at risk</b><small>Need ${inr(pc.left)} more by ${fmtD(C.cashback.yearEnd)}; at your pace you'll fall short. Move about ${inr(pc.perMonthNeeded)}/month here, or ask the bank for a waiver.</small></div></div>
   <div class="banner y"><div class="ic">📉</div><div class="it"><b>Bank Y utilisation ${Math.round(util(C.cashback))}%</b><small>Pay ${inr(C.cashback.outstanding - C.cashback.limit*0.3)} before the statement date to stay under 30%, which helps your credit score.</small></div></div>`;
@@ -342,7 +423,7 @@ function viewSpends(){
   const subs = M.rows.filter(r=>["Netflix","Spotify","Jio Fiber","Airtel postpaid"].includes(r.m));
   const food = (byCat.food||0);
   return `
-  <div class="demo">November 2026 · ${TX.length} transactions across 3 cards</div>
+  <div class="demo">${TX.length} transactions in November, across 3 cards. Sample data.</div>
   <div class="card"><div class="sec" style="margin-top:0">Monthly spend</div>${chartBars([...TREND,["Nov",M.spent]])}
     <div class="note">October was high because of Diwali shopping.</div></div>
   <div class="card"><div class="sec" style="margin-top:0">Where the money went</div>
@@ -354,7 +435,7 @@ function viewSpends(){
   <div class="card"><div class="sec" style="margin-top:0">Top merchants</div>${top.map(([m,v],i)=>`
     <div class="item"><div class="ic">${i+1}</div><div class="it"><b>${m}</b></div><div class="val">${inr(v)}</div></div>`).join("")}</div>
   <div class="card"><div class="sec" style="margin-top:0">Subscriptions we found <a onclick="toast('Subscription alerts on')">Alert me</a></div>${subs.map(r=>`
-    <div class="item"><div class="ic">🔁</div><div class="it"><b>${r.m}</b><small>Every month · on ${C[r.card].short}</small></div><div class="val">${inr(r.amt)}${r.gap>1?`<small class="red">Use ${r.best.short}: +${inr(r.gap)}</small>`:''}</div></div>`).join("")}</div>`;
+    <div class="item"><div class="ic">🔁</div><div class="it"><b>${r.m}</b><small>Every month, on ${C[r.card].short}</small></div><div class="val">${inr(r.amt)}${r.gap>1?`<small class="red">Use ${r.best.short}: +${inr(r.gap)}</small>`:''}</div></div>`).join("")}</div>`;
 }
 
 const PURPOSE = [["Food delivery","food","online"],["Online shopping","shopping","online"],["Flights / hotels","travel","online"],["Dining out","dining","pos"],
@@ -366,7 +447,7 @@ function rankFor(cat, ch, amt){
     if (cl !== Infinity){ if (v>cl){ why.push(`cap: only ${inr(cl)} left this cycle`); v=cl; } else why.push(`${inr(cl)} of cap left`); }
     if ((c.rates[k]||0)===0) why.push(`${CAT[cat][0]} is excluded`); else why.push(`${c.rates[k]}% on ${k==="default"?"other spends":k==="paytmapp"?"Paytm bookings":k==="upi"?"UPI":k}`);
     if (c.milestone){ const p=pace(c); if (p.left>0) why.push(`moves you ${inr(Math.min(amt,p.left))} closer to the ${inr(c.milestone.spend)} milestone`); }
-    return {c, v, why:why.join(" · ")}; }).sort((a,b)=>b.v-a.v);
+    return {c, v, why:why.join("; ")}; }).sort((a,b)=>b.v-a.v);
 }
 function viewBest(){
   const p = PURPOSE[bestSel]; const r = rankFor(p[1], p[2], bestAmt);
@@ -382,7 +463,7 @@ function viewBest(){
   </div>
   <div class="sec">Missed this month: <span class="red">${inr(M.missed)}</span></div>
   <div class="card">${misses.slice(0,7).map(x=>`
-    <div class="item"><div class="ic">💸</div><div class="it"><b>${x.m}</b><small>${fmtD(x.d)} · paid ${inr(x.amt)} on ${C[x.card].short} · best: ${x.best.short}</small></div><div class="val red">-${inr(x.gap)}</div></div>`).join("")}
+    <div class="item"><div class="ic">💸</div><div class="it"><b>${x.m}</b><small>${fmtD(x.d)}, paid ${inr(x.amt)} on ${C[x.card].short}, best: ${x.best.short}</small></div><div class="val red">-${inr(x.gap)}</div></div>`).join("")}
     <div class="note">At this rate you leave about ${inr(M.missed*12)} a year on the table.</div></div>
   <div class="sec">Rules for you</div>
   <div class="card">
@@ -409,8 +490,14 @@ function viewRewards(){
     <div style="display:flex;justify-content:space-between;font-size:12px"><b>${c.short}: ${c.milestone?c.milestone.label:"annual fee "+inr(c.fee)+" waived"}</b></div>
     <div class="bar"><i style="width:${Math.min(100,c.ytd/p.target*100)}%;background:${p.onTrack?'#00BAF2':'#FF5C6C'}"></i></div>
     <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--grey);margin-top:3px"><span>${inr(c.ytd)} of ${inr(p.target)}</span><span class="${p.onTrack?'green':'red'}">${p.onTrack?'On track: hit by '+fmtD(p.hit):'Short at current pace: need '+inr(p.perMonthNeeded)+'/mo'}</span></div></div>`).join("")}</div>
+  <div class="sec">Partner offers for your cards</div>
+  <div class="card">
+    <div class="item"><div class="ic">🍽️</div><div class="it"><b>15% off at a partner restaurant</b><small>Pay with Bank X Travel to stack its 3% dining rewards</small></div><div class="val">Up to ₹500<br><button class="btn ghost" style="margin-top:4px" onclick="toast('Offer saved to Bank X Travel')">Save</button></div></div>
+    <div class="item"><div class="ic">✈️</div><div class="it"><b>₹750 off flights with a travel partner</b><small>Book on Bank X Travel: 5% back and ₹750 closer to your milestone</small></div><div class="val">₹750<br><button class="btn ghost" style="margin-top:4px" onclick="toast('Offer saved to Bank X Travel')">Save</button></div></div>
+    <div class="note">Partner offers. Brands pay Paytm when you use one; your card ranking never changes for a paid offer.</div>
+  </div>
   <div class="sec">Perks wallet</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${PERKS.filter(p=>!["exp","pts"].includes(p.id)).concat([{ic:"⛽",t:"Fuel surcharge waived",s:"Paytm SBI · this month",val:30,exp:"2026-11-30"}]).map(p=>`
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${PERKS.filter(p=>!["exp","pts"].includes(p.id)).concat([{ic:"⛽",t:"Fuel surcharge waived",s:"Paytm SBI, this month",val:30,exp:"2026-11-30"}]).map(p=>`
     <div class="card" style="margin:0"><div style="font-size:22px">${p.ic}</div><b style="font-size:12px;display:block;margin-top:4px">${p.t}</b><small style="font-size:11px;color:var(--grey)">${p.s}</small>
     <div style="margin-top:6px"><span class="pill ${days(p.exp)<=10?'p-r':'p-s'}">${days(p.exp)<=0?'today':days(p.exp)+' days left'}</span></div></div>`).join("")}</div>`;
 }
@@ -426,10 +513,10 @@ function viewCards(){
   <div class="sec" style="margin-top:4px">My cards <a onclick="openAdd()">+ Add</a></div>
   <div class="carousel"><div class="addslot" onclick="openAdd()">+</div>${CARDS.map(c=>`<div class="cardtile" style="background:${c.grad}" onclick="cardOpen='${c.id}';render()">
     <div class="nm">${c.name}</div><div class="nw">${c.net==="Mastercard"?"●●":c.net}</div>
-    <div class="bal">Outstanding<b>${inr(c.outstanding)}</b></div><div class="num">•••• auto</div><div class="due">Due ${fmtD(c.due)} · ${Math.round(util(c))}% used</div></div>`).join("")}</div>
+    <div class="bal">Outstanding<b>${inr(c.outstanding)}</b></div><div class="num">•••• auto</div><div class="due">Due ${fmtD(c.due)}, ${Math.round(util(c))}% used</div></div>`).join("")}</div>
   <div class="sec">A card that fits your spending</div>
   <div class="card"><div class="item" style="border:none;padding-top:0"><div class="mini-card" style="background:linear-gradient(135deg,#7c3aed,#2b1d5c)"></div>
-    <div class="it"><b>Paytm AU Credit Card</b><small>₹0 joining and annual fee · up to 2% on Paytm Scan & Pay</small></div></div>
+    <div class="it"><b>Paytm AU Credit Card</b><small>₹0 joining and annual fee, up to 2% on Paytm Scan & Pay</small></div></div>
     <div class="banner s" style="margin:6px 0 0"><div class="it"><b>Could earn about ${inr(gain)} more a year</b><small>Based on your Scan & Pay spends: ${inr(upiShops)} on card + ${inr(UPI_FROM_BANK)} from your bank account this month. Only worth it if you pay the full bill every month.</small></div></div>
     <button class="btn navy full" onclick="toast('Opening the Paytm AU Card application')">Check eligibility on Paytm</button>
     <div class="note">Disclosure: Paytm may earn a fee if you take this card. We recommend a card only when your own spending shows a gain.</div></div>`;
@@ -446,23 +533,24 @@ function viewCardDetail(c){
     <div class="it"><b>Utilisation</b><small>${util(c)>30?'Above 30%: pay part now to protect your score':'Healthy'}</small>
     <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn" onclick="openPay('${c.id}')">Pay bill</button><button class="btn ghost" onclick="toast('AutoPay set: full amount, 2 days before due')">AutoPay</button>${c.upi?`<button class="btn ghost" onclick="toast('Linked to Paytm UPI for Scan & Pay')">Link to UPI</button>`:''}</div></div></div>
   <div class="card"><div class="sec" style="margin-top:0">Fee check <span class="pill ${verdict[2]}">${verdict[0]}</span></div>
-    <div style="font-size:11.5px">${verdict[1]}. Annual fee ${inr(c.fee)}, waived at ${inr(c.waiverSpend)} spend · you're at ${inr(c.ytd)}${p.onTrack?'':' · need about '+inr(p.perMonthNeeded)+'/month'}.</div></div>
+    <div style="font-size:11.5px">${verdict[1]}. Annual fee ${inr(c.fee)}, waived at ${inr(c.waiverSpend)} spend, you're at ${inr(c.ytd)}${p.onTrack?'':', need about '+inr(p.perMonthNeeded)+'/month'}.</div></div>
   <div class="card"><div class="sec" style="margin-top:0">How this card earns</div>
-    <table><tr><th>Spend type</th><th>Value back</th></tr>${Object.entries(c.rates).map(([k,v])=>`<tr><td>${label(k)}</td><td class="${v===0?'red':''}"><b>${v}%</b>${c.caps[k]?' · cap '+inr(c.caps[k])+'/cycle':''}</td></tr>`).join("")}</table>
+    <table><tr><th>Spend type</th><th>Value back</th></tr>${Object.entries(c.rates).map(([k,v])=>`<tr><td>${label(k)}</td><td class="${v===0?'red':''}"><b>${v}%</b>${c.caps[k]?', cap '+inr(c.caps[k])+'/cycle':''}</td></tr>`).join("")}</table>
     <div class="note">Excluded: ${c.excl.join(", ")}. Illustrative rules; real rules come from the issuer's terms.</div></div>
   <div class="card"><div class="sec" style="margin-top:0">Benefits</div>${c.perks.map(x=>`<div class="item"><div class="ic">✓</div><div class="it"><b>${x}</b></div></div>`).join("")}</div>`;
 }
 
 /* ======================= SHEETS ======================= */
-function sheet(html){ $("sheet").innerHTML = `<div class="grab"></div>` + html; $("sheet").style.display="block"; $("overlay").style.display="block"; }
+function sheet(html){ $("sheet").innerHTML = `<div class="grab"></div>` + html; $("sheet").style.display="block"; $("sheet").classList.remove("show"); void $("sheet").offsetWidth; $("sheet").classList.add("show"); $("overlay").style.display="block"; }
 function closeSheet(){ $("sheet").style.display="none"; $("overlay").style.display="none"; }
 function openPay(id){
   const c = C[id]; const min = Math.round(c.outstanding*0.05); const interest = Math.round((c.outstanding-min)*0.0375);
-  sheet(`<h3>Pay ${c.short} bill</h3><div class="sub">Due ${fmtD(c.due)} · via Paytm UPI</div>
-  <div class="opt on"><div class="it"><b>Full amount ${inr(c.outstanding)}</b><small>No interest · keeps your interest-free period</small></div><span class="pill p-g">Recommended</span></div>
+  sheet(`<h3>Pay ${c.short} bill</h3><div class="sub">Due ${fmtD(c.due)}, via Paytm UPI</div>
+  <div class="opt on"><div class="it"><b>Full amount ${inr(c.outstanding)}</b><small>No interest, keeps your interest-free period</small></div><span class="pill p-g">Recommended</span></div>
   <div class="opt"><div class="it"><b>Minimum due ${inr(min)}</b><small class="red">Costs about ${inr(interest)} interest next month, and new spends lose the interest-free period</small></div></div>
   <div class="opt"><div class="it"><b>Bring utilisation under 30%</b><small>Pay ${inr(Math.max(0,c.outstanding-c.limit*0.3))} now, the rest by the due date</small></div></div>
-  <button class="btn full" onclick="closeSheet();toast('Payment of ${inr(c.outstanding)} successful')">Pay ${inr(c.outstanding)}</button>
+  <div class="banner y" style="margin-top:10px"><div class="ic">🪙</div><div class="it"><b>Pay in full before ${fmtD(c.due)}: earn ${Math.round(c.outstanding/100)} Paytm points</b><small>Rewards for paying on time are funded by partner brands</small></div></div>
+  <button class="btn full" onclick="closeSheet();toast('Paid ${inr(c.outstanding)}. ${Math.round(c.outstanding/100)} points added')">Pay ${inr(c.outstanding)}</button>
   <button class="btn ghost full" onclick="closeSheet();toast('AutoPay on for ${c.short}')">Turn on AutoPay instead</button>`);
 }
 function openReminders(){
@@ -476,7 +564,7 @@ function openReminders(){
 }
 function openAdd(){
   sheet(`<h3>Add a card</h3><div class="sub">Pick any way. We never ask for your card number, CVV or OTP.</div>
-  <div class="opt on"><div class="ic">🧾</div><div class="it"><b>Found from your Paytm bill payments</b><small>3 cards detected · tap to confirm</small></div></div>
+  <div class="opt on"><div class="ic">🧾</div><div class="it"><b>Found from your Paytm bill payments</b><small>3 cards detected, tap to confirm</small></div></div>
   <div class="opt"><div class="ic">🏦</div><div class="it"><b>Account Aggregator</b><small>Share statements with consent, where your bank supports it</small></div></div>
   <div class="opt"><div class="ic">📄</div><div class="it"><b>Upload a statement (PDF)</b><small>Read once for transactions, then deleted</small></div></div>
   <div class="opt"><div class="ic">🔎</div><div class="it"><b>Just pick your card</b><small>Choose bank and variant to see its benefits</small></div></div>
@@ -496,13 +584,15 @@ function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.display="blo
 
 /* ======================= ROUTER ======================= */
 let view = "home";
-const TITLES = {home:["RAVI KUMAR","Good day 👋"],spends:["Spends","Where your money goes"],best:["Best Card","Use the right card, every time"],rewards:["Rewards","Points, milestones and perks"],cards:["My Cards","Dues, limits and benefits"]};
+const TITLES = {home:["Hi Ravi","Your cards, sorted"],spends:["Spends","Where your money goes"],best:["Best Card","Use the right card, every time"],rewards:["Rewards","Points, milestones and perks"],cards:["My Cards","Dues, limits and benefits"]};
 function go(v){ view=v; cardOpen=null; render(); }
+let counted = false;
 function render(){
   $("content").innerHTML = ({home:viewHome,spends:viewSpends,best:viewBest,rewards:viewRewards,cards:viewCards})[view]();
   $("appTitle").innerHTML = TITLES[view][0] + `<small>${TITLES[view][1]}</small>`;
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===view));
   $("content").scrollTop = 0;
+  if (view === "home" && !counted) { counted = true; countUp(); }
 }
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
 $("bellCount").textContent = PERKS.filter(p=>days(p.exp)<=45).length + CARDS.filter(c=>days(c.due)<=7).length;
