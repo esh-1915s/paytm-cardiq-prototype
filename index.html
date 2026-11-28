@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paytm CardIQ - Case 3 prototype</title>
+<style>
+:root{
+  --navy:#002E6E; --sky:#00BAF2; --tint:#E5F7FE; --mid:#CCEFFC; --navy2:#1F4E8C;
+  --yellow:#FFC93C; --red:#E5383B; --green:#1DB954; --text:#1F2937; --grey:#6B7280;
+  --line:#E5E7EB; --bg:#F3F6FA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:linear-gradient(135deg,#eaf6fd,#f7f9fc);min-height:100vh}
+.stage{display:flex;gap:36px;justify-content:center;align-items:flex-start;padding:28px 20px}
+/* ---------- phone ---------- */
+.phone{width:392px;height:820px;border-radius:44px;background:#0b1a33;padding:12px;box-shadow:0 24px 48px rgba(0,0,0,.18);flex:none}
+.screen{width:100%;height:100%;border-radius:34px;background:var(--bg);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600;color:var(--navy);background:#fff}
+.appbar{background:#fff;padding:6px 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.appbar img{height:22px}
+.appbar .ttl{font-weight:700;color:var(--navy);font-size:15px;flex:1}
+.appbar .ttl small{display:block;font-weight:500;color:var(--grey);font-size:11px}
+.bell{position:relative;width:34px;height:34px;border-radius:50%;background:var(--tint);border:none;cursor:pointer;font-size:16px}
+.bell b{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;font-size:11px;border-radius:9px;padding:1px 5px}
+.content{flex:1;overflow-y:auto;padding:12px 14px 18px}
+.content::-webkit-scrollbar{width:0}
+.nav{height:62px;background:#fff;border-top:1px solid var(--line);display:flex}
+.nav button{flex:1;border:none;background:none;font-size:11px;color:var(--grey);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:600}
+.nav button span{font-size:18px;line-height:1}
+.nav button.on{color:var(--navy)}
+.nav button.on span{color:var(--sky)}
+/* ---------- common ---------- */
+.demo{font-size:11px;color:var(--grey);text-align:center;margin-bottom:8px}
+.card{background:#fff;border-radius:16px;padding:12px 13px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.sec{font-size:13px;font-weight:700;color:var(--navy);margin:14px 2px 8px;display:flex;justify-content:space-between;align-items:center}
+.sec a{font-size:11px;color:var(--sky);font-weight:600;cursor:pointer;text-decoration:none}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(0,186,242,.25)}
+.hero .lbl{font-size:11.5px;opacity:.85}
+.hero .big{font-size:30px;font-weight:800;margin:2px 0}
+.hero .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700}
+.p-y{background:var(--yellow);color:var(--navy)} .p-r{background:#FDE5E5;color:var(--red)} .p-g{background:#E3F7EA;color:#138a43}
+.p-s{background:var(--tint);color:var(--navy)} .p-w{background:rgba(255,255,255,.18);color:#fff}
+.item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.ic{width:36px;height:36px;border-radius:11px;background:var(--tint);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.it{flex:1;min-width:0}
+.it b{display:block;font-size:12.5px;color:var(--text)}
+.it small{display:block;font-size:11px;color:var(--grey);margin-top:1px}
+.val{text-align:right;font-size:12.5px;font-weight:700;color:var(--navy);flex:none}
+.val small{display:block;font-size:11px;font-weight:600}
+.btn{border:none;border-radius:10px;background:var(--sky);color:#fff;font-weight:700;font-size:11.5px;padding:7px 11px;cursor:pointer}
+.btn.ghost{background:var(--tint);color:var(--navy)}
+.btn.navy{background:var(--navy)}
+.btn.full{width:100%;padding:11px;font-size:13px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fff;border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:16px;color:var(--navy)}
+.stat small{font-size:11px;color:var(--grey)}
+.red{color:var(--red)!important} .green{color:#138a43!important}
+.bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--sky)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--mid);background:#fff;border-radius:18px;padding:6px 10px;font-size:11.5px;cursor:pointer;color:var(--navy);font-weight:600}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input[type=number]{width:100%;border:1px solid var(--mid);border-radius:10px;padding:9px 10px;font-size:14px;font-weight:700;color:var(--navy)}
+.rank{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);margin-top:8px}
+.rank.win{border:2px solid var(--sky);background:var(--tint)}
+.rank .no{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.mini-card{width:44px;height:28px;border-radius:5px;flex:none}
+.cardtile{border-radius:16px;color:#fff;padding:14px;margin-bottom:10px;cursor:pointer;position:relative;min-height:118px}
+.cardtile .nm{font-weight:700;font-size:14px}
+.cardtile .nw{position:absolute;right:14px;top:14px;font-size:11px;font-weight:700;opacity:.9}
+.cardtile .row{display:flex;justify-content:space-between;margin-top:22px;font-size:11px}
+.cardtile .row b{display:block;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--grey);font-weight:600;font-size:11px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:11px;margin-top:6px}
+.legend span{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.note{font-size:11px;color:var(--grey);margin-top:6px}
+.banner{border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.banner.y{background:#FFF4D6} .banner.s{background:var(--tint)} .banner.r{background:#FDE5E5}
+.banner .it b{font-size:12px}
+.back{border:none;background:none;color:var(--sky);font-weight:700;cursor:pointer;font-size:12.5px;margin-bottom:8px}
+/* ---------- sheets ---------- */
+.overlay{position:absolute;inset:0;background:rgba(0,20,50,.45);display:none;z-index:20}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:16px;max-height:88%;overflow-y:auto;z-index:21;display:none}
+.sheet h3{color:var(--navy);font-size:16px;margin-bottom:4px}
+.sheet .sub{font-size:11.5px;color:var(--grey);margin-bottom:10px}
+.grab{width:40px;height:4px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;cursor:pointer}
+.opt.on{border:2px solid var(--sky);background:var(--tint)}
+.toggle{width:36px;height:20px;border-radius:12px;background:var(--sky);position:relative;flex:none;cursor:pointer}
+.toggle:after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.toggle.off{background:var(--line)} .toggle.off:after{right:auto;left:2px}
+.toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12px;padding:8px 14px;border-radius:20px;display:none;z-index:30;white-space:nowrap}
+/* ---------- guide ---------- */
+.guide{max-width:470px;background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 4px 16px rgba(0,0,0,.06);font-size:13px;line-height:1.5}
+.guide h1{font-size:20px;color:var(--navy);margin-bottom:2px}
+.guide h2{font-size:13.5px;color:var(--navy);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.3px}
+.guide p,.guide li{color:#374151}
+.guide ul{padding-left:18px}
+.guide li{margin:3px 0}
+.guide .tag{display:inline-block;background:var(--tint);color:var(--navy);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;margin-right:4px}
+.guide .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.guide .vs div{border-radius:12px;padding:10px;font-size:12px}
+.guide .vs .a{background:#FDE5E5} .guide .vs .b{background:#E3F7EA}
+.guide .src{font-size:11px;color:var(--grey)}
+@media (max-width:900px){.guide{display:none}.stage{padding:0}.phone{width:100%;height:100vh;border-radius:0;padding:0}.screen{border-radius:0}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen" id="screen">
+    <div class="status"><span>9:41</span><span>5G ▮▮▮ 86%</span></div>
+    <div class="appbar">
+      <img src="data:image/png;base64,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" alt="Paytm">
+      <div class="ttl" id="appTitle">CardIQ<small>All your cards, one place</small></div>
+      <button class="bell" onclick="openReminders()" title="Reminders">🔔<b id="bellCount">0</b></button>
+    </div>
+    <div class="content" id="content"></div>
+    <div class="nav" id="nav">
+      <button data-v="home" class="on"><span>⌂</span>Home</button>
+      <button data-v="spends"><span>◔</span>Spends</button>
+      <button data-v="best"><span>★</span>Best Card</button>
+      <button data-v="rewards"><span>🎁</span>Rewards</button>
+      <button data-v="cards"><span>▭</span>Cards</button>
+    </div>
+    <div class="overlay" id="overlay" onclick="closeSheet()"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+
+  <aside class="guide">
+    <h1>Paytm CardIQ</h1>
+    <p class="src">Case 3 prototype: Credit Card Spends Analyzer. All numbers are illustrative sample data.</p>
+    <h2>The idea: push, not pull</h2>
+    <div class="vs">
+      <div class="a"><b>Bank card apps today</b><br>One bank only. Opened only when the user wants to redeem, so points idle, vouchers expire and milestones are missed.</div>
+      <div class="b"><b>CardIQ</b><br>Every card, auto-collected. Tells you <b>what you can use right now</b> and reminds you <b>before</b> value is lost.</div>
+    </div>
+    <h2>Screens (tap the bottom bar)</h2>
+    <ul>
+      <li><span class="tag">Home</span>Benefits feed: value available now, value at risk, bills due, this month's earned vs missed, smart nudges.</li>
+      <li><span class="tag">Spends</span>6-month trend, category donut, per-card split, top merchants, subscriptions found.</li>
+      <li><span class="tag">Best Card</span>Pick what you're buying: cards ranked by ₹ back, with caps, exclusions and milestone effect. Shows rewards missed this month.</li>
+      <li><span class="tag">Rewards</span>All points in ₹, best redemption value, milestones with pace forecast, perks wallet with expiry countdown.</li>
+      <li><span class="tag">Cards</span>Utilisation, due date, earn rules, fee verdict, pay bill on Paytm, and a card that fits your spend.</li>
+      <li><span class="tag">🔔</span>Reminder timeline with a toggle per alert type.</li>
+    </ul>
+    <h2>Analysis factors</h2>
+    <p>Earn rate by category and channel · monthly caps · exclusions (fuel, rent, utilities) · point value per redemption route · milestones and fee-waiver thresholds · quotas (lounge, movie) · expiries · utilisation and due dates.</p>
+    <h2>Data and consent</h2>
+    <p>Cards found from Paytm bill payments and RuPay-on-UPI spends (first-party) · card variant picked by the user · statement upload (opt-in) · Account Aggregator where card data is available. Never card number, CVV or OTP. Consent is per purpose and revocable (DPDP Act 2023).</p>
+    <h2>Ties to Paytm</h2>
+    <p>Card bill payment and AutoPay · RuPay credit card on UPI (best card at Scan &amp; Pay) · co-branded Paytm SBI Card and Paytm AU Card recommended only when the user's spend shows a gain, with a clear disclosure.</p>
+    <p class="src" style="margin-top:14px">Sources for the real-world facts: Paytm blog (Paytm SBI RuPay card, RuPay on UPI); Card Insider (Paytm AU Card, Jul 2026); SaveSage survey (70% miss rewards); RBI card data via Business Today. Reward rules shown are illustrative, not issuer terms.</p>
+  </aside>
+</div>
+
+<script>
+/* ======================= DATA (illustrative) ======================= */
+const TODAY = new Date("2026-11-28");
+const CARDS = [
+  {id:"sbi", name:"Paytm SBI Card", short:"Paytm SBI", net:"RuPay", grad:"linear-gradient(135deg,#00BAF2,#0062a8)", upi:true,
+   limit:120000, outstanding:22640, due:"2026-12-06", fee:499, waiverSpend:100000, yearStart:"2026-04-01", yearEnd:"2027-03-31", ytd:72400,
+   rates:{paytmapp:3, upi:1, default:1, fuel:0, rent:0}, caps:{},
+   points:7360, ptValue:0.25, ptName:"cashback points", redeem:[["Statement credit on Paytm",0.25],["Paytm gift vouchers",0.25]],
+   perks:["1% fuel surcharge waiver (₹500-3,000)","Paytm First membership"], excl:["Fuel","Rent","Wallet loads"]},
+  {id:"travel", name:"Bank X Travel Card", short:"Bank X Travel", net:"Visa", grad:"linear-gradient(135deg,#1F4E8C,#0b1a33)", upi:false,
+   limit:300000, outstanding:71480, due:"2026-12-12", fee:2500, waiverSpend:400000, yearStart:"2026-02-16", yearEnd:"2027-02-15", ytd:342000,
+   rates:{travel:5, dining:3, default:1.3, fuel:0, utilities:0.5, rent:0}, caps:{},
+   points:18400, ptValue:0.5, ptName:"reward points", redeem:[["Airline miles transfer",0.5],["Hotel / flight portal",0.4],["Statement credit",0.3]],
+   milestone:{spend:400000, bonus:5000, label:"₹5,000 bonus points + ₹2,500 fee waiver"},
+   perks:["2 domestic lounge visits / quarter","Quarterly ₹1L spend → ₹500 voucher"], excl:["Fuel","Rent"]},
+  {id:"cashback", name:"Bank Y Cashback Card", short:"Bank Y Cashback", net:"Mastercard", grad:"linear-gradient(135deg,#FFB547,#E5383B)", upi:false,
+   limit:60000, outstanding:19950, due:"2026-12-03", fee:999, waiverSpend:200000, yearStart:"2026-01-21", yearEnd:"2027-01-20", ytd:161000,
+   rates:{online:5, travel:1, default:1, fuel:0, utilities:0, rent:0}, caps:{online:1500},
+   points:0, ptValue:1, ptName:"cashback (₹)", redeem:[["Auto-credited to statement",1]],
+   perks:["5% online cashback, capped ₹1,500 / cycle","1 buy-one-get-one movie ticket / month"], excl:["Fuel","Rent","Utilities","Wallet loads"]}
+];
+const C = Object.fromEntries(CARDS.map(c=>[c.id,c]));
+// [date, merchant, category, channel, amount, card used]
+const TX = [
+ ["2026-11-02","Swiggy","food","online",486,"travel"],["2026-11-02","BigBasket","grocery","online",2340,"cashback"],
+ ["2026-11-03","Indian Oil","fuel","pos",3000,"sbi"],["2026-11-04","Zomato","food","online",712,"sbi"],
+ ["2026-11-05","MakeMyTrip flights","travel","online",14200,"cashback"],["2026-11-06","Amazon","shopping","online",3899,"cashback"],
+ ["2026-11-07","Kirana (Paytm Scan & Pay)","grocery","upi",640,"sbi"],["2026-11-08","Netflix","entertainment","online",649,"cashback"],
+ ["2026-11-08","Jio Fiber","utilities","online",999,"cashback"],["2026-11-09","Starbucks","dining","pos",820,"sbi"],
+ ["2026-11-10","Myntra","shopping","online",2999,"travel"],["2026-11-11","Uber","travel","online",386,"travel"],
+ ["2026-11-12","BookMyShow via Paytm","entertainment","paytmapp",900,"sbi"],["2026-11-13","DMart","grocery","pos",4120,"travel"],
+ ["2026-11-14","Swiggy Instamart","grocery","online",1260,"cashback"],["2026-11-15","Electricity (BSES)","utilities","online",2840,"travel"],
+ ["2026-11-16","Barbeque Nation","dining","pos",3450,"travel"],["2026-11-17","Spotify","entertainment","online",119,"cashback"],
+ ["2026-11-18","Flipkart","shopping","online",8999,"cashback"],["2026-11-19","Chemist (Paytm Scan & Pay)","health","upi",560,"sbi"],
+ ["2026-11-19","Croma","electronics","pos",23999,"travel"],["2026-11-20","HP Petrol","fuel","pos",2500,"travel"],
+ ["2026-11-21","Zomato","food","online",934,"travel"],["2026-11-22","IRCTC","travel","online",2150,"travel"],
+ ["2026-11-23","Ajio","shopping","online",1899,"sbi"],["2026-11-24","Kirana (Paytm Scan & Pay)","grocery","upi",1180,"sbi"],
+ ["2026-11-24","Airtel postpaid","utilities","online",599,"sbi"],["2026-11-25","Swiggy","food","online",542,"cashback"],
+ ["2026-11-26","PVR movie tickets","entertainment","online",760,"travel"],["2026-11-26","Nykaa","shopping","online",1540,"cashback"],
+ ["2026-11-27","Rent via app","rent","online",18000,"sbi"],["2026-11-27","Uber","travel","online",412,"travel"]
+].map(t=>({d:t[0],m:t[1],cat:t[2],ch:t[3],amt:t[4],card:t[5]}));
+const TREND = [["Jun",61200],["Jul",72400],["Aug",68100],["Sep",79300],["Oct",96400]]; // Nov computed
+const CAT = {food:["Food delivery","#00BAF2"],grocery:["Groceries","#1F4E8C"],travel:["Travel","#002E6E"],shopping:["Shopping","#FFC93C"],
+  dining:["Dining","#7FD3F7"],fuel:["Fuel","#E5383B"],utilities:["Bills","#9CA3AF"],entertainment:["Entertainment","#1DB954"],
+  rent:["Rent","#6B7280"],health:["Health","#F59E0B"],electronics:["Electronics","#8B5CF6"]};
+const PERKS = [
+  {id:"v1",ic:"🎟️",t:"₹500 Amazon voucher",s:"Bank X quarterly milestone",card:"travel",val:500,exp:"2026-12-07",cta:"Use now"},
+  {id:"bogo",ic:"🎬",t:"1 free movie ticket (BOGO)",s:"Bank Y · this month",card:"cashback",val:250,exp:"2026-11-30",cta:"Book on Paytm"},
+  {id:"lng",ic:"✈️",t:"2 airport lounge visits",s:"Bank X · this quarter",card:"travel",val:2400,exp:"2026-12-31",cta:"Show pass"},
+  {id:"exp",ic:"⏳",t:"3,200 points expiring",s:"Bank X · worth ₹1,600 as air miles",card:"travel",val:1600,exp:"2026-12-31",cta:"Redeem"},
+  {id:"pts",ic:"💰",t:"7,360 cashback points",s:"Paytm SBI · redeem on Paytm",card:"sbi",val:1840,exp:"2027-03-31",cta:"Redeem"}
+];
+const UPI_FROM_BANK = 11500; // Paytm data: UPI spends at shops paid from bank account this month (illustrative)
+
+/* ======================= ENGINE ======================= */
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const days = d => Math.round((new Date(d) - TODAY) / 864e5);
+function rateKey(card, t){
+  if (t.ch === "upi") return card.upi ? (card.rates.upi !== undefined ? "upi" : "default") : null;
+  if (t.ch === "paytmapp" && card.rates.paytmapp !== undefined) return "paytmapp";
+  if (card.rates[t.cat] !== undefined) return t.cat;
+  if ((t.ch === "online" || t.ch === "paytmapp") && card.rates.online !== undefined) return "online";
+  return "default";
+}
+function computeMonth(){
+  const capUsed = {}; let spent = 0, earned = 0, missed = 0;
+  const rows = TX.map(t => {
+    const card = C[t.card]; const k = rateKey(card, t);
+    let v = t.amt * (card.rates[k] || 0) / 100;
+    if (card.caps[k] !== undefined){ const left = card.caps[k] - (capUsed[t.card+k] || 0); v = Math.max(0, Math.min(v, left)); capUsed[t.card+k] = (capUsed[t.card+k] || 0) + v; }
+    let best = {card:card, v:v};
+    CARDS.forEach(c => { const kk = rateKey(c, t); if (kk === null) return; const vv = t.amt * (c.rates[kk] || 0) / 100; if (vv > best.v + 0.5) best = {card:c, v:vv}; });
+    spent += t.amt; earned += v; missed += Math.max(0, best.v - v);
+    return {...t, earned:v, best:best.card, bestV:best.v, gap:Math.max(0, best.v - v)};
+  });
+  return {rows, spent, earned, missed, capUsed};
+}
+const M = computeMonth();
+function capLeft(cardId, key){ const c = C[cardId]; if (c.caps[key] === undefined) return Infinity; return c.caps[key] - (M.capUsed[cardId+key] || 0); }
+function pace(card){
+  const start = new Date(card.yearStart), end = new Date(card.yearEnd);
+  const elapsed = (TODAY - start) / 864e5, perDay = card.ytd / Math.max(1, elapsed);
+  const target = card.milestone ? card.milestone.spend : card.waiverSpend;
+  const left = Math.max(0, target - card.ytd); const need = left / perDay;
+  const hit = new Date(TODAY.getTime() + need * 864e5);
+  const spare = Math.round((end - hit) / 864e5);
+  const daysLeft = Math.max(1, (end - TODAY) / 864e5);
+  return {left, hit, spare, onTrack: spare >= 0, perMonthNeeded: left / daysLeft * 30, target};
+}
+const fmtD = d => new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const util = c => c.outstanding / c.limit * 100;
+const availNow = PERKS.filter(p=>p.id!=="exp").reduce((a,p)=>a+p.val,0) + C.travel.points * C.travel.ptValue;
+const atRisk = PERKS.filter(p=>days(p.exp) <= 45).reduce((a,p)=>a+p.val,0);
+
+/* ======================= VIEWS ======================= */
+const $ = id => document.getElementById(id);
+function chartDonut(parts, size=120){
+  const tot = parts.reduce((a,p)=>a+p[1],0); let a0 = -Math.PI/2; const r = size/2-10, cx=size/2, cy=size/2; let s="";
+  parts.forEach(p=>{ const a1 = a0 + p[1]/tot*2*Math.PI; const large = (a1-a0) > Math.PI ? 1:0;
+    s += `<path d="M${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)} A${r} ${r} 0 ${large} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}" stroke="${p[2]}" stroke-width="18" fill="none"/>`; a0 = a1; });
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${s}<text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="12" font-weight="700" fill="#002E6E">${inr(tot)}</text><text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="10" fill="#6B7280">Nov spend</text></svg>`;
+}
+function chartBars(data){
+  const W=330,H=120,mx=Math.max(...data.map(d=>d[1])); const bw=W/data.length;
+  return `<svg width="100%" viewBox="0 0 ${W} ${H+28}">` + data.map((d,i)=>{ const h=d[1]/mx*H; const last=i===data.length-1;
+    return `<rect x="${i*bw+10}" y="${H-h+12}" width="${bw-20}" height="${h}" rx="6" fill="${last?'#002E6E':'#CCEFFC'}"/><text x="${i*bw+bw/2}" y="${H-h+8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#002E6E">${(d[1]/1000).toFixed(0)}k</text><text x="${i*bw+bw/2}" y="${H+25}" text-anchor="middle" font-size="11" fill="#6B7280">${d[0]}</text>`; }).join("") + `</svg>`;
+}
+function ring(pct, color, size=74){
+  const r=size/2-7, c=2*Math.PI*r, off=c*(1-Math.min(pct,100)/100);
+  return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="#E5E7EB" stroke-width="8" fill="none"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${color}" stroke-width="8" fill="none" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${size/2} ${size/2})" stroke-linecap="round"/><text x="50%" y="50%" dy="4" text-anchor="middle" font-size="13" font-weight="800" fill="#002E6E">${Math.round(pct)}%</text></svg>`;
+}
+
+function viewHome(){
+  const effRate = M.earned / M.spent * 100;
+  const feed = [...PERKS].sort((a,b)=>days(a.exp)-days(b.exp));
+  const bills = [...CARDS].sort((a,b)=>days(a.due)-days(b.due));
+  const pt = pace(C.travel), pc = pace(C.cashback);
+  const cbLeft = capLeft("cashback","online");
+  return `
+  <div class="demo">Prototype · illustrative data · today ${fmtD(TODAY)} 2026</div>
+  <div class="hero">
+    <div class="lbl">Available to use right now, across 3 cards</div>
+    <div class="big">${inr(availNow)}</div>
+    <div class="row"><span class="pill p-y">${inr(atRisk)} expires in 45 days</span><span class="pill p-w">${PERKS.length} perks · ${(C.travel.points+C.sbi.points).toLocaleString("en-IN")} points</span></div>
+  </div>
+  <div class="sec">Use these before they expire <a onclick="openReminders()">Reminders</a></div>
+  <div class="card">${feed.map(p=>{ const dd=days(p.exp); return `
+    <div class="item"><div class="ic">${p.ic}</div><div class="it"><b>${p.t}</b><small>${p.s} · <span class="${dd<=10?'red':''}">${dd<=0?'expires today':'expires in '+dd+' days'}</span></small></div>
+    <div class="val">${inr(p.val)}<br><button class="btn ghost" style="margin-top:4px" onclick="act('${p.cta}','${p.t}')">${p.cta}</button></div></div>`;}).join("")}
+  </div>
+  <div class="sec">Bills due</div>
+  <div class="card">${bills.map(c=>{const dd=days(c.due);return `
+    <div class="item"><div class="mini-card" style="background:${c.grad}"></div><div class="it"><b>${c.short}</b><small class="${dd<=5?'red':''}">Due ${fmtD(c.due)} · in ${dd} days</small></div>
+    <div class="val">${inr(c.outstanding)}<br><button class="btn" style="margin-top:4px" onclick="openPay('${c.id}')">Pay</button></div></div>`;}).join("")}
+  </div>
+  <div class="sec">This month <a onclick="go('best')">See missed rewards</a></div>
+  <div class="stats">
+    <div class="stat"><b>${inr(M.spent)}</b><small>Spent</small></div>
+    <div class="stat"><b class="green">${inr(M.earned)}</b><small>Earned · ${effRate.toFixed(1)}%</small></div>
+    <div class="stat"><b class="red">${inr(M.missed)}</b><small>Missed</small></div>
+  </div>
+  <div class="sec">Smart nudges</div>
+  <div class="banner s"><div class="ic">🛍️</div><div class="it"><b>Use Bank Y Cashback for online shopping</b><small>5% back · ${inr(cbLeft)} of this cycle's cap still left</small></div></div>
+  <div class="banner ${pt.onTrack?'s':'y'}"><div class="ic">🏁</div><div class="it"><b>Bank X milestone: ${inr(pt.left)} to go</b><small>${C.travel.milestone.label}. At your pace you hit it ${fmtD(pt.hit)}, ${pt.spare} days before the deadline. Put travel and big buys here.</small></div></div>
+  <div class="banner ${pc.onTrack?'s':'r'}"><div class="ic">⚠️</div><div class="it"><b>Bank Y fee waiver at risk</b><small>Need ${inr(pc.left)} more by ${fmtD(C.cashback.yearEnd)}; at your pace you'll fall short. Move about ${inr(pc.perMonthNeeded)}/month here, or ask the bank for a waiver.</small></div></div>
+  <div class="banner y"><div class="ic">📉</div><div class="it"><b>Bank Y utilisation ${Math.round(util(C.cashback))}%</b><small>Pay ${inr(C.cashback.outstanding - C.cashback.limit*0.3)} before the statement date to stay under 30%, which helps your credit score.</small></div></div>`;
+}
+
+function viewSpends(){
+  const byCat = {}; M.rows.forEach(r=>byCat[r.cat]=(byCat[r.cat]||0)+r.amt);
+  const parts = Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[CAT[k][0],v,CAT[k][1]]);
+  const byCard = {}; M.rows.forEach(r=>byCard[r.card]=(byCard[r.card]||0)+r.amt);
+  const byM = {}; M.rows.forEach(r=>byM[r.m.replace(/ \(.*\)/,"")]=(byM[r.m.replace(/ \(.*\)/,"")]||0)+r.amt);
+  const top = Object.entries(byM).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const subs = M.rows.filter(r=>["Netflix","Spotify","Jio Fiber","Airtel postpaid"].includes(r.m));
+  const food = (byCat.food||0);
+  return `
+  <div class="demo">November 2026 · ${TX.length} transactions across 3 cards</div>
+  <div class="card"><div class="sec" style="margin-top:0">Monthly spend</div>${chartBars([...TREND,["Nov",M.spent]])}
+    <div class="note">October was high because of Diwali shopping.</div></div>
+  <div class="card"><div class="sec" style="margin-top:0">Where the money went</div>
+    <div style="display:flex;gap:10px;align-items:center">${chartDonut(parts)}<div class="legend" style="flex:1">${parts.slice(0,8).map(p=>`<div><span style="background:${p[2]}"></span>${p[0]} <b>${Math.round(p[1]/M.spent*100)}%</b></div>`).join("")}</div></div>
+    <div class="chips" style="margin-top:8px"><span class="pill p-s">Rent ${inr(byCat.rent||0)} earns 0 on every card</span><span class="pill p-y">Food delivery ${inr(food)}: use the 5% card</span></div></div>
+  <div class="card"><div class="sec" style="margin-top:0">By card</div>${CARDS.map(c=>`
+    <div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><b>${c.short}</b><span>${inr(byCard[c.id]||0)}</span></div>
+    <div class="bar"><i style="width:${(byCard[c.id]||0)/M.spent*100}%;background:${c.id==='sbi'?'#00BAF2':c.id==='travel'?'#002E6E':'#FFB547'}"></i></div></div>`).join("")}</div>
+  <div class="card"><div class="sec" style="margin-top:0">Top merchants</div>${top.map(([m,v],i)=>`
+    <div class="item"><div class="ic">${i+1}</div><div class="it"><b>${m}</b></div><div class="val">${inr(v)}</div></div>`).join("")}</div>
+  <div class="card"><div class="sec" style="margin-top:0">Subscriptions we found <a onclick="toast('Subscription alerts on')">Alert me</a></div>${subs.map(r=>`
+    <div class="item"><div class="ic">🔁</div><div class="it"><b>${r.m}</b><small>Every month · on ${C[r.card].short}</small></div><div class="val">${inr(r.amt)}${r.gap>1?`<small class="red">Use ${r.best.short}: +${inr(r.gap)}</small>`:''}</div></div>`).join("")}</div>`;
+}
+
+const PURPOSE = [["Food delivery","food","online"],["Online shopping","shopping","online"],["Flights / hotels","travel","online"],["Dining out","dining","pos"],
+  ["Groceries in store","grocery","pos"],["Paytm Scan & Pay","grocery","upi"],["Movies on Paytm","entertainment","paytmapp"],["Electricity bill","utilities","online"],["Fuel","fuel","pos"],["Rent","rent","online"]];
+let bestSel = 1, bestAmt = 2500;
+function rankFor(cat, ch, amt){
+  return CARDS.map(c=>{ const t={cat,ch,amt}; const k=rateKey(c,t); if(k===null) return {c, v:-1, why:"Can't be used on UPI (only RuPay cards can)"};
+    let v = amt*(c.rates[k]||0)/100; const why=[]; const cl=capLeft(c.id,k);
+    if (cl !== Infinity){ if (v>cl){ why.push(`cap: only ${inr(cl)} left this cycle`); v=cl; } else why.push(`${inr(cl)} of cap left`); }
+    if ((c.rates[k]||0)===0) why.push(`${CAT[cat][0]} is excluded`); else why.push(`${c.rates[k]}% on ${k==="default"?"other spends":k==="paytmapp"?"Paytm bookings":k==="upi"?"UPI":k}`);
+    if (c.milestone){ const p=pace(c); if (p.left>0) why.push(`moves you ${inr(Math.min(amt,p.left))} closer to the ${inr(c.milestone.spend)} milestone`); }
+    return {c, v, why:why.join(" · ")}; }).sort((a,b)=>b.v-a.v);
+}
+function viewBest(){
+  const p = PURPOSE[bestSel]; const r = rankFor(p[1], p[2], bestAmt);
+  const misses = M.rows.filter(x=>x.gap>=5).sort((a,b)=>b.gap-a.gap);
+  return `
+  <div class="card"><div class="sec" style="margin-top:0">What are you paying for?</div>
+    <div class="chips">${PURPOSE.map((q,i)=>`<button class="chip ${i===bestSel?'on':''}" onclick="bestSel=${i};render()">${q[0]}</button>`).join("")}</div>
+    <div style="margin-top:10px;font-size:11.5px;color:var(--grey)">Amount</div>
+    <input type="number" value="${bestAmt}" onchange="bestAmt=Math.max(0,+this.value);render()">
+    ${r.map((x,i)=>`<div class="rank ${i===0&&x.v>0?'win':''}"><div class="no">${i+1}</div><div class="mini-card" style="background:${x.c.grad}"></div>
+      <div class="it"><b>${x.c.short}</b><small>${x.why}</small></div><div class="val ${x.v<=0?'red':''}">${x.v<0?'n/a':inr(x.v)}<small>back</small></div></div>`).join("")}
+    ${r[0].v>0?`<button class="btn full" onclick="toast('${r[0].c.short} set as default for ${p[0]}')">Always suggest ${r[0].c.short} for ${p[0]}</button>`:''}
+  </div>
+  <div class="sec">Missed this month: <span class="red">${inr(M.missed)}</span></div>
+  <div class="card">${misses.slice(0,7).map(x=>`
+    <div class="item"><div class="ic">💸</div><div class="it"><b>${x.m}</b><small>${fmtD(x.d)} · paid ${inr(x.amt)} on ${C[x.card].short} · best: ${x.best.short}</small></div><div class="val red">-${inr(x.gap)}</div></div>`).join("")}
+    <div class="note">At this rate you leave about ${inr(M.missed*12)} a year on the table.</div></div>
+  <div class="sec">Rules for you</div>
+  <div class="card">
+    <div class="item"><div class="ic">🍔</div><div class="it"><b>Food delivery + online shopping → Bank Y Cashback</b><small>5% until the ₹1,500 cap (${inr(capLeft('cashback','online'))} left)</small></div></div>
+    <div class="item"><div class="ic">✈️</div><div class="it"><b>Travel + dining → Bank X Travel</b><small>5% travel, 3% dining, plus milestone progress</small></div></div>
+    <div class="item"><div class="ic">📱</div><div class="it"><b>Scan & Pay and Paytm bookings → Paytm SBI</b><small>Only RuPay works on UPI; 3% on Paytm bookings</small></div></div>
+    <div class="item"><div class="ic">💡</div><div class="it"><b>Bills → Paytm SBI</b><small>1%; Bank Y excludes utilities</small></div></div>
+  </div>`;
+}
+
+function viewRewards(){
+  const totalPts = CARDS.reduce((a,c)=>a+c.points*c.ptValue,0);
+  const ms = CARDS.map(c=>({c, p:pace(c)}));
+  return `
+  <div class="hero"><div class="lbl">All your rewards, in rupees</div><div class="big">${inr(totalPts + M.earned)}</div>
+    <div class="row"><span class="pill p-w">Points ${inr(totalPts)}</span><span class="pill p-w">Earned in Nov ${inr(M.earned)}</span><span class="pill p-y">${inr(1600)} expiring 31 Dec</span></div></div>
+  <div class="sec">Points by card</div>
+  ${CARDS.filter(c=>c.points>0).map(c=>`<div class="card"><div class="item" style="border:none;padding-top:0"><div class="mini-card" style="background:${c.grad}"></div>
+    <div class="it"><b>${c.short}</b><small>${c.points.toLocaleString("en-IN")} ${c.ptName}</small></div><div class="val">${inr(c.points*c.ptValue)}<small>best value</small></div></div>
+    <table><tr><th>Redeem as</th><th>₹ / point</th><th>Value</th></tr>${c.redeem.map((r,i)=>`<tr><td>${i===0?'<b>'+r[0]+'</b> ★':r[0]}</td><td>${r[1].toFixed(2)}</td><td>${inr(c.points*r[1])}</td></tr>`).join("")}</table>
+    <button class="btn full" onclick="act('Redeem','${c.short} points')">Redeem at best value</button></div>`).join("")}
+  <div class="sec">Milestones and fee waivers</div>
+  <div class="card">${ms.map(({c,p})=>`<div style="margin:6px 0 12px">
+    <div style="display:flex;justify-content:space-between;font-size:12px"><b>${c.short}: ${c.milestone?c.milestone.label:"annual fee "+inr(c.fee)+" waived"}</b></div>
+    <div class="bar"><i style="width:${Math.min(100,c.ytd/p.target*100)}%;background:${p.onTrack?'#00BAF2':'#E5383B'}"></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--grey);margin-top:3px"><span>${inr(c.ytd)} of ${inr(p.target)}</span><span class="${p.onTrack?'green':'red'}">${p.onTrack?'On track: hit by '+fmtD(p.hit):'Short at current pace: need '+inr(p.perMonthNeeded)+'/mo'}</span></div></div>`).join("")}</div>
+  <div class="sec">Perks wallet</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${PERKS.filter(p=>!["exp","pts"].includes(p.id)).concat([{ic:"⛽",t:"Fuel surcharge waived",s:"Paytm SBI · this month",val:30,exp:"2026-11-30"}]).map(p=>`
+    <div class="card" style="margin:0"><div style="font-size:22px">${p.ic}</div><b style="font-size:12px;display:block;margin-top:4px">${p.t}</b><small style="font-size:11px;color:var(--grey)">${p.s}</small>
+    <div style="margin-top:6px"><span class="pill ${days(p.exp)<=10?'p-r':'p-s'}">${days(p.exp)<=0?'today':days(p.exp)+' days left'}</span></div></div>`).join("")}</div>`;
+}
+
+let cardOpen = null;
+function viewCards(){
+  if (cardOpen) return viewCardDetail(C[cardOpen]);
+  const upiShops = M.rows.filter(r=>r.ch==="upi").reduce((a,r)=>a+r.amt,0);
+  const gain = (upiShops*(2-1) + UPI_FROM_BANK*2)/100*12;
+  const totUtil = CARDS.reduce((a,c)=>a+c.outstanding,0)/CARDS.reduce((a,c)=>a+c.limit,0)*100;
+  return `
+  <div class="card" style="display:flex;align-items:center;gap:12px">${ring(totUtil, totUtil>30?'#E5383B':'#00BAF2')}<div class="it"><b>Overall credit utilisation</b><small>${inr(CARDS.reduce((a,c)=>a+c.outstanding,0))} used of ${inr(CARDS.reduce((a,c)=>a+c.limit,0))}. Under 30% is healthy for your credit score.</small></div></div>
+  ${CARDS.map(c=>`<div class="cardtile" style="background:${c.grad}" onclick="cardOpen='${c.id}';render()">
+    <div class="nm">${c.name}</div><div class="nw">${c.net}</div><div style="font-size:11px;opacity:.85;margin-top:2px">•••• auto-detected · no card number stored</div>
+    <div class="row"><div>Outstanding<b>${inr(c.outstanding)}</b></div><div>Due<b>${fmtD(c.due)}</b></div><div>Used<b>${Math.round(util(c))}%</b></div></div></div>`).join("")}
+  <button class="btn ghost full" onclick="openAdd()">+ Add another card</button>
+  <div class="sec">A card that fits your spending</div>
+  <div class="card"><div class="item" style="border:none;padding-top:0"><div class="mini-card" style="background:linear-gradient(135deg,#7c3aed,#002E6E)"></div>
+    <div class="it"><b>Paytm AU Credit Card</b><small>₹0 joining and annual fee · up to 2% on Paytm Scan & Pay</small></div></div>
+    <div class="banner s" style="margin:6px 0 0"><div class="it"><b>Could earn about ${inr(gain)} more a year</b><small>Based on your Scan & Pay spends: ${inr(upiShops)} on card + ${inr(UPI_FROM_BANK)} from your bank account this month. Only worth it if you pay the full bill every month.</small></div></div>
+    <button class="btn navy full" onclick="toast('Opening the Paytm AU Card application')">Check eligibility on Paytm</button>
+    <div class="note">Disclosure: Paytm may earn a fee if you take this card. We recommend a card only when your own spending shows a gain.</div></div>`;
+}
+function viewCardDetail(c){
+  const p = pace(c);
+  const yrRewards = c.ytd * 0.016; const net = yrRewards - (p.onTrack ? 0 : c.fee);
+  const verdict = p.onTrack ? ["Keep","Fee likely waived; rewards beat cost","p-g"] : (net > c.fee ? ["Keep, but act","Waiver at risk: move spend here or ask the bank","p-y"] : ["Review","Rewards don't cover the fee","p-r"]);
+  const label = k => ({paytmapp:"Paytm bookings",upi:"UPI Scan & Pay",default:"Everything else",online:"Online spends",travel:"Travel",dining:"Dining",fuel:"Fuel",utilities:"Utility bills",rent:"Rent"})[k]||k;
+  return `<button class="back" onclick="cardOpen=null;render()">← All cards</button>
+  <div class="cardtile" style="background:${c.grad};cursor:default"><div class="nm">${c.name}</div><div class="nw">${c.net}</div>
+    <div class="row"><div>Outstanding<b>${inr(c.outstanding)}</b></div><div>Limit<b>${inr(c.limit)}</b></div><div>Due<b>${fmtD(c.due)}</b></div></div></div>
+  <div class="card" style="display:flex;gap:12px;align-items:center">${ring(util(c), util(c)>30?'#E5383B':'#00BAF2', 70)}
+    <div class="it"><b>Utilisation</b><small>${util(c)>30?'Above 30%: pay part now to protect your score':'Healthy'}</small>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn" onclick="openPay('${c.id}')">Pay bill</button><button class="btn ghost" onclick="toast('AutoPay set: full amount, 2 days before due')">AutoPay</button>${c.upi?`<button class="btn ghost" onclick="toast('Linked to Paytm UPI for Scan & Pay')">Link to UPI</button>`:''}</div></div></div>
+  <div class="card"><div class="sec" style="margin-top:0">Fee check <span class="pill ${verdict[2]}">${verdict[0]}</span></div>
+    <div style="font-size:11.5px">${verdict[1]}. Annual fee ${inr(c.fee)}, waived at ${inr(c.waiverSpend)} spend · you're at ${inr(c.ytd)}${p.onTrack?'':' · need about '+inr(p.perMonthNeeded)+'/month'}.</div></div>
+  <div class="card"><div class="sec" style="margin-top:0">How this card earns</div>
+    <table><tr><th>Spend type</th><th>Value back</th></tr>${Object.entries(c.rates).map(([k,v])=>`<tr><td>${label(k)}</td><td class="${v===0?'red':''}"><b>${v}%</b>${c.caps[k]?' · cap '+inr(c.caps[k])+'/cycle':''}</td></tr>`).join("")}</table>
+    <div class="note">Excluded: ${c.excl.join(", ")}. Illustrative rules; real rules come from the issuer's terms.</div></div>
+  <div class="card"><div class="sec" style="margin-top:0">Benefits</div>${c.perks.map(x=>`<div class="item"><div class="ic">✓</div><div class="it"><b>${x}</b></div></div>`).join("")}</div>`;
+}
+
+/* ======================= SHEETS ======================= */
+function sheet(html){ $("sheet").innerHTML = `<div class="grab"></div>` + html; $("sheet").style.display="block"; $("overlay").style.display="block"; }
+function closeSheet(){ $("sheet").style.display="none"; $("overlay").style.display="none"; }
+function openPay(id){
+  const c = C[id]; const min = Math.round(c.outstanding*0.05); const interest = Math.round((c.outstanding-min)*0.0375);
+  sheet(`<h3>Pay ${c.short} bill</h3><div class="sub">Due ${fmtD(c.due)} · via Paytm UPI</div>
+  <div class="opt on"><div class="it"><b>Full amount ${inr(c.outstanding)}</b><small>No interest · keeps your interest-free period</small></div><span class="pill p-g">Recommended</span></div>
+  <div class="opt"><div class="it"><b>Minimum due ${inr(min)}</b><small class="red">Costs about ${inr(interest)} interest next month, and new spends lose the interest-free period</small></div></div>
+  <div class="opt"><div class="it"><b>Bring utilisation under 30%</b><small>Pay ${inr(Math.max(0,c.outstanding-c.limit*0.3))} now, the rest by the due date</small></div></div>
+  <button class="btn full" onclick="closeSheet();toast('Payment of ${inr(c.outstanding)} successful')">Pay ${inr(c.outstanding)}</button>
+  <button class="btn ghost full" onclick="closeSheet();toast('AutoPay on for ${c.short}')">Turn on AutoPay instead</button>`);
+}
+function openReminders(){
+  const ev = [...PERKS.map(p=>({d:p.exp,t:p.t,s:p.s,ic:p.ic})), ...CARDS.map(c=>({d:c.due,t:c.short+" bill due",s:inr(c.outstanding),ic:"🧾"})),
+    {d:C.cashback.yearEnd,t:"Bank Y fee-waiver deadline",s:inr(pace(C.cashback).left)+" spend still needed",ic:"⚠️"},
+    {d:C.travel.yearEnd,t:"Bank X milestone deadline",s:inr(pace(C.travel).left)+" to go",ic:"🏁"}].sort((a,b)=>new Date(a.d)-new Date(b.d));
+  sheet(`<h3>Reminders</h3><div class="sub">We remind you before value is lost, so you don't have to remember.</div>
+  ${ev.map(e=>`<div class="item"><div class="ic">${e.ic}</div><div class="it"><b>${e.t}</b><small>${e.s}</small></div><div class="val ${days(e.d)<=7?'red':''}">${fmtD(e.d)}<small>${days(e.d)} days</small></div></div>`).join("")}
+  <div class="sec">Alert me about</div>
+  ${["Points and vouchers expiring (7 days before)","Milestone and fee-waiver pace (monthly)","Bill due dates (3 days before)","Better card for a purchase","Weekly 'what you can use now' digest"].map((x,i)=>`<div class="item"><div class="it"><b style="font-weight:600">${x}</b></div><div class="toggle ${i===4?'off':''}" onclick="this.classList.toggle('off')"></div></div>`).join("")}`);
+}
+function openAdd(){
+  sheet(`<h3>Add a card</h3><div class="sub">Pick any way. We never ask for your card number, CVV or OTP.</div>
+  <div class="opt on"><div class="ic">🧾</div><div class="it"><b>Found from your Paytm bill payments</b><small>3 cards detected · tap to confirm</small></div></div>
+  <div class="opt"><div class="ic">🏦</div><div class="it"><b>Account Aggregator</b><small>Share statements with consent, where your bank supports it</small></div></div>
+  <div class="opt"><div class="ic">📄</div><div class="it"><b>Upload a statement (PDF)</b><small>Read once for transactions, then deleted</small></div></div>
+  <div class="opt"><div class="ic">🔎</div><div class="it"><b>Just pick your card</b><small>Choose bank and variant to see its benefits</small></div></div>
+  <div class="note">Consent is per purpose and can be withdrawn any time (DPDP Act 2023).</div>
+  <button class="btn full" onclick="closeSheet();toast('Card added')">Continue</button>`);
+}
+function onboarding(){
+  sheet(`<h3>Get more from every card</h3><div class="sub">CardIQ collects your points, perks and dues from all your cards, and tells you what you can use now.</div>
+  <div class="opt on"><div class="ic">✓</div><div class="it"><b>3 cards found from your Paytm bill payments</b><small>Paytm SBI, Bank X Travel, Bank Y Cashback</small></div></div>
+  <div class="item"><div class="ic">🔔</div><div class="it"><b>Reminders before value expires</b><small>Vouchers, points, lounge visits, milestones</small></div></div>
+  <div class="item"><div class="ic">★</div><div class="it"><b>Best card for every purchase</b><small>Ranked by real ₹ back, with caps and exclusions</small></div></div>
+  <div class="item"><div class="ic">🔒</div><div class="it"><b>Your data, your consent</b><small>No card number, CVV or OTP. Revoke any time.</small></div></div>
+  <button class="btn full" onclick="closeSheet()">Allow and explore (sample data)</button>`);
+}
+function act(cta, what){ toast(cta === "Redeem" ? "Redeeming " + what + " at best value" : cta + ": " + what); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",2200); }
+
+/* ======================= ROUTER ======================= */
+let view = "home";
+const TITLES = {home:["CardIQ","All your cards, one place"],spends:["Spends","Where your money goes"],best:["Best Card","Use the right card, every time"],rewards:["Rewards","Points, milestones and perks"],cards:["My Cards","Dues, limits and benefits"]};
+function go(v){ view=v; cardOpen=null; render(); }
+function render(){
+  $("content").innerHTML = ({home:viewHome,spends:viewSpends,best:viewBest,rewards:viewRewards,cards:viewCards})[view]();
+  $("appTitle").innerHTML = TITLES[view][0] + `<small>${TITLES[view][1]}</small>`;
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===view));
+  $("content").scrollTop = 0;
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+$("bellCount").textContent = PERKS.filter(p=>days(p.exp)<=45).length + CARDS.filter(c=>days(c.due)<=7).length;
+// Deep links: #home #spends #best #rewards #cards #cards-cashback (skip the welcome sheet)
+(function(){
+  const h = location.hash.slice(1);
+  if (!h) { render(); onboarding(); return; }
+  const [v, card] = h.split("-");
+  if (TITLES[v]) view = v;
+  if (v === "cards" && card && C[card]) cardOpen = card;
+  render();
+})();
+window.addEventListener("hashchange", () => { const [v, card] = location.hash.slice(1).split("-"); if (TITLES[v]) { view = v; cardOpen = (v === "cards" && C[card]) ? card : null; render(); } });
+</script>
+</body>
+</html>
