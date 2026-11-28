@@ -144,6 +144,11 @@ body,button,input,table{font-family:"DM Sans","Segoe UI",Arial,sans-serif}
 .rank.win{border-color:var(--sky);background:rgba(0,186,242,.08)} .rank.win .no{background:var(--sky);color:#062130}
 .nav{background:#121A29;border-color:var(--stroke)}
 .nav .fab{background:var(--sky);color:#062130;border-color:var(--bg)}
+.nav button.fab span,.nav button.fab.on span{font-size:22px;color:#062130}
+.nav button.fab.on{box-shadow:0 0 0 2px var(--sky)}
+.nav .fab{position:relative;overflow:visible;transform:translateY(-23px)}
+.nav .fab::after{content:"Best card";position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:600;color:var(--grey)}
+.nav .fab.on::after{color:var(--ink)}
 .p-y{background:rgba(242,193,78,.14);color:var(--yellow)}
 /* hero: left-aligned figure over the expiry timeline */
 .hero{text-align:left;padding:4px 2px 0;margin:0}
@@ -192,8 +197,7 @@ body.shot .tl-line{stroke-dashoffset:0}body.shot .tl-fill,body.shot .tl-drop{opa
     <div class="nav" id="nav">
       <button data-v="home" class="on"><span>⌂</span>Home</button>
       <button data-v="spends"><span>◔</span>Spends</button>
-      <button data-v="best"><span>★</span>Best</button>
-      <button class="fab" onclick="openAdd()" title="Add a card">+</button>
+      <button class="fab" data-v="best" title="Best card for a purchase" aria-label="Best card for a purchase"><span>★</span></button>
       <button data-v="rewards"><span>🎁</span>Rewards</button>
       <button data-v="cards"><span>▭</span>Cards</button>
     </div>
@@ -214,9 +218,9 @@ body.shot .tl-line{stroke-dashoffset:0}body.shot .tl-fill,body.shot .tl-drop{opa
     <ul>
       <li><span class="tag">Home</span>Benefits feed: value available now, value at risk, bills due, this month's earned vs missed, smart nudges.</li>
       <li><span class="tag">Spends</span>6-month trend, category donut, per-card split, top merchants, subscriptions found.</li>
-      <li><span class="tag">Best Card</span>Pick what you're buying: cards ranked by ₹ back, with caps, exclusions and milestone effect. Shows rewards missed this month.</li>
+      <li><span class="tag">Best Card</span>The centre ★ button. Pick what you're buying: cards ranked by ₹ back, with caps, exclusions and milestone effect. Shows rewards missed this month.</li>
       <li><span class="tag">Rewards</span>All points in ₹, best redemption value, milestones with pace forecast, perks wallet with expiry countdown.</li>
-      <li><span class="tag">Cards</span>Utilisation, due date, earn rules, fee verdict, pay bill on Paytm, and a card that fits your spend.</li>
+      <li><span class="tag">Cards</span>Utilisation, due date, earn rules, fee verdict, pay bill on Paytm, and a card that fits your spend. Add a card with + Add.</li>
       <li><span class="tag">🔔</span>Reminder timeline with a toggle per alert type.</li>
     </ul>
     <h2>Analysis factors</h2>
